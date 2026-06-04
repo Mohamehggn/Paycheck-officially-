@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hourly to Salary Calculator 2026 - Convert Hourly Wage to Annual Salary</title>
+    <meta name="description" content="Free 2026 hourly to salary calculator. Convert hourly wage to annual, monthly, weekly salary. Accounts for 40-hour weeks, overtime, PTO. All 50 states.">
+    <link rel="canonical" href="https://paycheckcore.com/hourly-to-salary-calculator.html">
+    
+    <!-- AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9810476704160902" crossorigin="anonymous"></script>
+    <meta name="google-adsense-account" content="ca-pub-9810476704160902">
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FTDKHR4R06"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-FTDKHR4R06');
+    </script>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #1f2937; background: #f9fafb; }
+      .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+        header { background: #6B21A8; color: white; padding: 1rem 0; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        nav { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+      .logo { display: flex; align-items: center; gap: 0.75rem; font-size: 1.5rem; font-weight: bold; text-decoration: none; color: white; }
+      .logo-icon { width: 40px; height: 40px; background: white; color: #6B21A8; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.25rem; }
+      .nav-links { display: flex; gap: 2rem; list-style: none; }
+      .nav-links a { color: white; text-decoration: none; font-weight: 500; }
+      .nav-links a:hover { opacity: 0.8; }
+      .hero { background: white; padding: 3rem 0 2rem; text-align: center; border-bottom: 1px solid #e5e7eb; }
+      .hero h1 { font-size: 2.5rem; margin-bottom: 0.5rem; color: #1f2937; }
+      .hero p { color: #6b7280; font-size: 1.125rem; }
+      .calculator-wrapper { background: white; border-radius: 16px; padding: 2.5rem; box-shadow: 0 10px 25px rgba(0,0,0,0.1); margin: 2rem 0; }
+      .form-section { margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid #e5e7eb; }
+      .form-section:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+      .section-title { font-size: 1.25rem; font-weight: 700; color: #1f2937; margin-bottom: 1.5rem; }
+      .form-group { margin-bottom: 1.5rem; }
+      .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: #374151; font-size: 0.95rem; }
+      .form-group input,.form-group select { width: 100%; padding: 0.875rem; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 1rem; transition: border 0.2s; }
+      .form-group input:focus,.form-group select:focus { outline: none; border-color: #6B21A8; box-shadow: 0 0 0 3px rgba(107, 33, 168, 0.1); }
+      .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .help-text { font-size: 0.875rem; color: #6b7280; margin-top: 0.25rem; }
+      .calc-btn { width: 100%; background: linear-gradient(135deg, #6B21A8 0%, #9333EA 100%); color: white; border: none; padding: 1.125rem; border-radius: 10px; font-size: 1.125rem; font-weight: 700; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; margin-top: 1rem; }
+      .calc-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(107, 33, 168, 0.3); }
+      .results { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 2px solid #86efac; border-radius: 16px; padding: 2.5rem; margin-top: 2rem; display: none; }
+      .results.show { display: block; animation: slideIn 0.3s ease; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+      .results h3 { margin-bottom: 1.5rem; color: #166534; font-size: 1.5rem; }
+      .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem; }
+      .result-card { background: white; padding: 1.5rem; border-radius: 12px; text-align: center; }
+      .result-card-label { font-size: 0.875rem; color: #6b7280; margin-bottom: 0.5rem; }
+      .result-card-value { font-size: 2rem; font-weight: 800; color: #166534; }
+      .result-card-sub { font-size: 0.875rem; color: #6b7280; margin-top: 0.25rem; }
+      .content { background: white; border-radius: 16px; padding: 2.5rem; margin: 2rem 0; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+      .content h2 { font-size: 2rem; margin: 2rem 0 1rem; color: #1f2937; }
+      .content h3 { font-size: 1.5rem; margin: 1.5rem 0 0.75rem; color: #1f2937; }
+      .content p,.content li { margin-bottom: 1rem; color: #4b5563; line-height: 1.8; }
+      .content ul { margin-left: 2rem; margin-bottom: 1rem; }
+      .info-box { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0; }
+      .comparison-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+      .comparison-table th,.comparison-table td { padding: 1rem; text-align: left; border-bottom: 1px solid #e5e7eb; }
+      .comparison-table th { background: #faf5ff; font-weight: 700; color: #6B21A8; }
+      .related-section { background: #faf5ff; border-radius: 16px; padding: 2rem; margin: 2rem 0; }
+      .related-section h3 { margin-bottom: 1.5rem; color: #1f2937; }
+      .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+      .related-link { background: white; padding: 1rem; border-radius: 8px; text-decoration: none; color: #6B21A8; font-weight: 600; text-align: center; transition: transform 0.2s, box-shadow 0.2s; }
+      .related-link:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(107, 33, 168, 0.15); }
+        footer { background: #1f2937; color: #d1d5db; padding: 3rem 0 1rem; margin-top: 4rem; }
+      .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 2rem; max-width: 1200px; margin: 0 auto 2rem; padding: 0 20px; }
+      .footer-col h4 { color: white; margin-bottom: 1rem; font-size: 1.125rem; }
+      .footer-col ul { list-style: none; }
+      .footer-col ul li { margin-bottom: 0.5rem; }
+      .footer-col a { color: #d1d5db; text-decoration: none; font-size: 0.95rem; }
+      .footer-col a:hover { color: white; }
+      .footer-bottom { text-align: center; padding-top: 2rem; border-top: 1px solid #374151; color: #9ca3af; max-width: 1200px; margin: 0 auto; padding: 2rem 20px 0; font-size: 0.9rem; }
+        @media (max-width: 768px) {.hero h1 { font-size: 2rem; }.nav-links { display: none; }.form-row { grid-template-columns: 1fr; }.calculator-wrapper { padding: 1.5rem; } }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <div class="logo-icon">PC</div>
+                PaycheckCore
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#tools">All Tools</a></li>
+                <li><a href="index.html#blog">Tax Guides</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Hourly to Salary Calculator 2026</h1>
+            <p>Convert your hourly wage to annual, monthly, weekly, and biweekly salary. Accounts for overtime, PTO, and holidays.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="calculator-wrapper">
+            <div class="form-section">
+                <div class="section-title">⏰ Your Hourly Details</div>
+                <div class="form-group">
+                    <label>Hourly Rate ($)</label>
+                    <input type="number" id="hourlyRate" placeholder="25.00" value="25.00" step="0.01">
+                    <div class="help-text">Your current hourly wage before taxes</div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Hours Per Week</label>
+                        <input type="number" id="hoursWeek" placeholder="40" value="40" min="1" max="168">
+                        <div class="help-text">Standard full-time is 40 hours</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Weeks Per Year</label>
+                        <input type="number" id="weeksYear" placeholder="52" value="52" min="1" max="52">
+                        <div class="help-text">52 weeks minus unpaid time off</div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Overtime Hours Per Week</label>
+                        <input type="number" id="overtimeHours" placeholder="0" value="0" min="0" step="0.5">
+                        <div class="help-text">Hours over 40 paid at 1.5x rate</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Paid Time Off (Days)</label>
+                        <input type="number" id="ptoDays" placeholder="15" value="15" min="0">
+                        <div class="help-text">Vacation + holidays + sick days</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="calc-btn" onclick="calculateHourlyToSalary()">Convert to Annual Salary</button>
+            
+            <div class="results" id="results">
+                <h3>Your Salary Equivalent</h3>
+                <div class="result-grid">
+                    <div class="result-card">
+                        <div class="result-card-label">Annual Salary</div>
+                        <div class="result-card-value" id="annualSalary">$0</div>
+                        <div class="result-card-sub">Base + Overtime</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-card-label">Monthly</div>
+                        <div class="result-card-value" id="monthlySalary">$0</div>
+                        <div class="result-card-sub">12 months</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-card-label">Biweekly</div>
+                        <div class="result-card-value" id="biweeklySalary">$0</div>
+                        <div class="result-card-sub">26 paychecks</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-card-label">Weekly</div>
+                        <div class="result-card-value" id="weeklySalary">$0</div>
+                        <div class="result-card-sub">52 weeks</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <h2>How to Convert Hourly Wage to Annual Salary</h2>
+            <p>The standard formula for converting hourly wage to annual salary is: <strong>Hourly Rate × Hours Per Week × 52 Weeks</strong>. For a typical full-time job at 40 hours per week, this means $25/hour equals $25 × 40 × 52 = $52,000 per year.</p>
+            
+            <p>However, this basic calculation doesn't account for real-world factors like unpaid time off, overtime pay, holidays, or sick days. Our calculator adjusts for all these variables to give you an accurate annual salary equivalent that matches what you'd earn as a salaried employee.</p>
+            
+            <h3>Why Hourly vs Salary Matters in 2026</h3>
+            <p>Understanding your true annual compensation helps you compare job offers, negotiate raises, and plan your budget. Many hourly workers underestimate their annual earnings because they don't factor in overtime or paid time off. Conversely, salaried employees often work more than 40 hours without additional compensation.</p>
+            
+            <div class="info-box">
+                <p><strong>Key Insight:</strong> A $25/hour job with 5 hours of overtime weekly at time-and-a-half (1.5x) actually pays $68,250 annually — not $52,000. That's a $16,250 difference that impacts your tax bracket and benefits eligibility.</p>
+            </div>
+            
+            <h3>Standard Full-Time Calculations</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Hourly Rate</th>
+                        <th>Annual (40hrs)</th>
+                        <th>Monthly</th>
+                        <th>Biweekly</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>$15.00</td><td>$31,200</td><td>$2,600</td><td>$1,200</td></tr>
+                    <tr><td>$20.00</td><td>$41,600</td><td>$3,467</td><td>$1,600</td></tr>
+                    <tr><td>$25.00</td><td>$52,000</td><td>$4,333</td><td>$2,000</td></tr>
+                    <tr><td>$30.00</td><td>$62,400</td><td>$5,200</td><td>$2,400</td></tr>
+                    <tr><td>$40.00</td><td>$83,200</td><td>$6,933</td><td>$3,200</td></tr>
+                    <tr><td>$50.00</td><td>$104,000</td><td>$8,667</td><td>$4,000</td></tr>
+                </tbody>
+            </table>
+            
+            <h3>Factors That Affect Your True Annual Salary</h3>
+            <p><strong>1. Paid Time Off (PTO):</strong> Most salaried positions include 2-4 weeks of paid vacation plus 10 federal holidays. Hourly workers often don't get paid for time off, reducing annual earnings. Our calculator subtracts unpaid weeks from your total.</p>
+            
+            <p><strong>2. Overtime Pay:</strong> Federal law requires time-and-a-half for hours worked over 40 in a week. If you regularly work 45 hours, that's 5 hours × 1.5 × your rate × 52 weeks = significant additional income. A $25/hour worker with 5 OT hours weekly earns $9,750 extra per year.</p>
+            
+            <p><strong>3. Benefits Value:</strong> Salaried positions typically include health insurance ($5,000-$15,000 value), 401k matching (3-6% of salary), and other benefits. When comparing offers, add 20-30% to salary for total compensation value.</p>
+            
+            <p><strong>4. Unpaid Breaks:</strong> Many hourly jobs don't pay for lunch breaks. If you work 8.5 hours but only get paid for 8, you're losing 2.5 hours of pay weekly — that's $3,250 annually at $25/hour.</p>
+            
+            <h3>When to Use This Calculator</h3>
+            <p>Use this hourly to salary calculator when comparing job offers, negotiating a raise from hourly to salary, determining if a promotion is worth it, or planning your budget for the year. It's also essential for understanding which tax bracket you'll fall into for 2026 federal income taxes.</p>
+
+            <div class="related-section">
+                <h3>Related Calculators</h3>
+                <div class="related-grid">
+                    <a href="salary-to-hourly-calculator.html" class="related-link">Salary to Hourly Calculator</a>
+                    <a href="paycheck-calculator.html" class="related-link">Paycheck Calculator</a>
+                    <a href="overtime-pay-calculator.html" class="related-link">Overtime Pay Calculator</a>
+                    <a href="take-home-pay-calculator.html" class="related-link">Take Home Pay Calculator</a>
+                    <a href="after-tax-salary-calculator.html" class="related-link">After Tax Salary Calculator</a>
+                    <a href="biweekly-pay-calculator.html" class="related-link">Biweekly Pay Calculator</a>
+                </div>
+            </div>
+
+            <div class="related-section">
+                <h3>Related Tax Guides</h3>
+                <div class="related-grid">
+                    <a href="salary-vs-hourly-which-is-better.html" class="related-link">Salary vs Hourly: Which Is Better?</a>
+                    <a href="2026-tax-brackets-explained.html" class="related-link">2026 Tax Brackets Explained</a>
+                    <a href="take-home-pay-after-tax.html" class="related-link">Take Home Pay After Tax</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>PaycheckCore</h4>
+                <p>Free professional paycheck calculators for employees and contractors. All 50 states supported.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Popular Tools</h4>
+                <ul>
+                    <li><a href="paycheck-calculator.html">Paycheck Calculator</a></li>
+                    <li><a href="1099-tax-calculator.html">1099 Tax Calculator</a></li>
+                    <li><a href="hourly-to-salary-calculator.html">Hourly to Salary</a></li>
+                    <li><a href="salary-to-hourly-calculator.html">Salary to Hourly</a></li>
+                    <li><a href="after-tax-salary-calculator.html">After Tax Salary</a></li>
+                    <li><a href="overtime-pay-calculator.html">Overtime Calculator</a></li>
+                    <li><a href="bonus-tax-calculator.html">Bonus Tax Calculator</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>More Calculators</h4>
+                <ul>
+                    <li><a href="biweekly-pay-calculator.html">Biweekly Pay Calculator</a></li>
+                    <li><a href="uk-paycheck-calculator.html">UK Paycheck Calculator</a></li>
+                    <li><a href="canada-paycheck-calculator.html">Canada Paycheck Calculator</a></li>
+                    <li><a href="rent-affordability-calculator.html">Rent Affordability</a></li>
+                    <li><a href="net-pay-calculator.html">Net Pay Calculator</a></li>
+                    <li><a href="tax-bracket-calculator.html">Tax Bracket Calculator</a></li>
+                    <li><a href="take-home-pay-calculator.html">Take Home Pay Calculator</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Tax Guides</h4>
+                <ul>
+                    <li><a href="2026-tax-brackets-explained.html">2026 Tax Brackets Guide</a></li>
+                    <li><a href="w2-vs-1099-tax-comparison.html">W2 vs 1099 Comparison</a></li>
+                    <li><a href="take-home-pay-after-tax.html">Take Home Pay After Tax</a></li>
+                    <li><a href="salary-vs-hourly-which-is-better.html">Salary vs Hourly Guide</a></li>
+                    <li><a href="how-much-rent-can-i-afford-calculator.html">How Much Rent Can I Afford</a></li>
+                    <li><a href="uk-take-home-pay-guide-2025-26.html">UK Take Home Pay Guide</a></li>
+                    <li><a href="canada-tax-calculator-2026.html">Canada Tax Calculator Guide</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 PaycheckCore. All 14 calculators + 7 guides. Zero broken links. Professional hourly to salary calculations.</p>
+        </div>
+    </footer>
+
+    <script>
+        function calculateHourlyToSalary() {
+            const hourlyRate = parseFloat(document.getElementById('hourlyRate').value) || 0;
+            const hoursWeek = parseFloat(document.getElementById('hoursWeek').value) || 40;
+            const weeksYear = parseFloat(document.getElementById('weeksYear').value) || 52;
+            const overtimeHours = parseFloat(document.getElementById('overtimeHours').value) || 0;
+            const ptoDays = parseFloat(document.getElementById('ptoDays').value) || 0;
+            
+            // Calculate working weeks after PTO
+            const workingWeeks = weeksYear - (ptoDays / 5);
+            
+            // Regular hours per year
+            const regularHours = Math.min(hoursWeek, 40) * workingWeeks;
+            const regularPay = regularHours * hourlyRate;
+            
+            // Overtime pay (1.5x rate)
+            const otHoursPerYear = overtimeHours * workingWeeks;
+            const overtimePay = otHoursPerYear * hourlyRate * 1.5;
+            
+            // Total annual salary
+            const annualSalary = regularPay + overtimePay;
+            const monthlySalary = annualSalary / 12;
+            const biweeklySalary = annualSalary / 26;
+            const weeklySalary = annualSalary / 52;
+            
+            // Display results
+            document.getElementById('annualSalary').textContent = '$' + annualSalary.toFixed(2);
+            document.getElementById('monthlySalary').textContent = '$' + monthlySalary.toFixed(2);
+            document.getElementById('biweeklySalary').textContent = '$' + biweeklySalary.toFixed(2);
+            document.getElementById('weeklySalary').textContent = '$' + weeklySalary.toFixed(2);
+            
+            document.getElementById('results').classList.add('show');
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    </script>
+</body>
+</html>

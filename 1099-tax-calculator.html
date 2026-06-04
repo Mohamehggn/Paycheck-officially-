@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1099 Tax Calculator 2026 - Self-Employment Tax Calculator All 50 States</title>
+    <meta name="description" content="Free 2026 1099 tax calculator. Calculate self-employment tax, federal tax, state tax for contractors. Quarterly estimates included. All 50 states supported.">
+    <link rel="canonical" href="https://paycheckcore.com/1099-tax-calculator.html">
+    
+    <!-- AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9810476704160902" crossorigin="anonymous"></script>
+    <meta name="google-adsense-account" content="ca-pub-9810476704160902">
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FTDKHR4R06"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-FTDKHR4R06');
+    </script>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #1f2937; background: #f9fafb; }
+       .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+        header { background: #6B21A8; color: white; padding: 1rem 0; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        nav { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+       .logo { display: flex; align-items: center; gap: 0.75rem; font-size: 1.5rem; font-weight: bold; text-decoration: none; color: white; }
+       .logo-icon { width: 40px; height: 40px; background: white; color: #6B21A8; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.25rem; }
+       .nav-links { display: flex; gap: 2rem; list-style: none; }
+       .nav-links a { color: white; text-decoration: none; font-weight: 500; }
+       .nav-links a:hover { opacity: 0.8; }
+       .hero { background: white; padding: 3rem 0 2rem; text-align: center; border-bottom: 1px solid #e5e7eb; }
+       .hero h1 { font-size: 2.5rem; margin-bottom: 0.5rem; color: #1f2937; }
+       .hero p { color: #6b7280; font-size: 1.125rem; }
+       .calculator-wrapper { background: white; border-radius: 16px; padding: 2.5rem; box-shadow: 0 10px 25px rgba(0,0,0,0.1); margin: 2rem 0; }
+       .form-section { margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid #e5e7eb; }
+       .form-section:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+       .section-title { font-size: 1.25rem; font-weight: 700; color: #1f2937; margin-bottom: 1.5rem; }
+       .form-group { margin-bottom: 1.5rem; }
+       .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: #374151; font-size: 0.95rem; }
+       .form-group input,.form-group select { width: 100%; padding: 0.875rem; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 1rem; transition: border 0.2s; }
+       .form-group input:focus,.form-group select:focus { outline: none; border-color: #6B21A8; box-shadow: 0 0 0 3px rgba(107, 33, 168, 0.1); }
+       .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+       .help-text { font-size: 0.875rem; color: #6b7280; margin-top: 0.25rem; }
+       .calc-btn { width: 100%; background: linear-gradient(135deg, #6B21A8 0%, #9333EA 100%); color: white; border: none; padding: 1.125rem; border-radius: 10px; font-size: 1.125rem; font-weight: 700; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; margin-top: 1rem; }
+       .calc-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(107, 33, 168, 0.3); }
+       .results { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 2px solid #86efac; border-radius: 16px; padding: 2.5rem; margin-top: 2rem; display: none; }
+       .results.show { display: block; animation: slideIn 0.3s ease; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+       .results h3 { margin-bottom: 1.5rem; color: #166534; font-size: 1.5rem; }
+       .result-row { display: flex; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid #bbf7d0; }
+       .result-row:last-child { border-bottom: none; }
+       .result-label { color: #374151; font-weight: 500; }
+       .result-value { font-weight: 700; color: #1f2937; }
+       .result-row.final { font-size: 1.75rem; margin-top: 1rem; padding-top: 1.5rem; border-top: 3px solid #86efac; }
+       .result-row.final.result-label,.result-row.final.result-value { color: #166534; font-weight: 800; }
+       .quarterly-section { background: #faf5ff; border-radius: 12px; padding: 1.5rem; margin-top: 1.5rem; }
+       .quarterly-section h4 { color: #6B21A8; margin-bottom: 1rem; font-size: 1.125rem; }
+       .content { background: white; border-radius: 16px; padding: 2.5rem; margin: 2rem 0; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+       .content h2 { font-size: 2rem; margin: 2rem 0 1rem; color: #1f2937; }
+       .content h3 { font-size: 1.5rem; margin: 1.5rem 0 0.75rem; color: #1f2937; }
+       .content p,.content li { margin-bottom: 1rem; color: #4b5563; line-height: 1.8; }
+       .content ul { margin-left: 2rem; margin-bottom: 1rem; }
+       .info-box { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0; }
+       .warning-box { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0; }
+       .related-section { background: #faf5ff; border-radius: 16px; padding: 2rem; margin: 2rem 0; }
+       .related-section h3 { margin-bottom: 1.5rem; color: #1f2937; }
+       .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+       .related-link { background: white; padding: 1rem; border-radius: 8px; text-decoration: none; color: #6B21A8; font-weight: 600; text-align: center; transition: transform 0.2s, box-shadow 0.2s; }
+       .related-link:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(107, 33, 168, 0.15); }
+        footer { background: #1f2937; color: #d1d5db; padding: 3rem 0 1rem; margin-top: 4rem; }
+       .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 2rem; max-width: 1200px; margin: 0 auto 2rem; padding: 0 20px; }
+       .footer-col h4 { color: white; margin-bottom: 1rem; font-size: 1.125rem; }
+       .footer-col ul { list-style: none; }
+       .footer-col ul li { margin-bottom: 0.5rem; }
+       .footer-col a { color: #d1d5db; text-decoration: none; font-size: 0.95rem; }
+       .footer-col a:hover { color: white; }
+       .footer-bottom { text-align: center; padding-top: 2rem; border-top: 1px solid #374151; color: #9ca3af; max-width: 1200px; margin: 0 auto; padding: 2rem 20px 0; font-size: 0.9rem; }
+        @media (max-width: 768px) {.hero h1 { font-size: 2rem; }.nav-links { display: none; }.form-row { grid-template-columns: 1fr; }.calculator-wrapper { padding: 1.5rem; } }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <div class="logo-icon">PC</div>
+                PaycheckCore
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#tools">All Tools</a></li>
+                <li><a href="index.html#blog">Tax Guides</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>1099 Tax Calculator 2026</h1>
+            <p>Calculate self-employment tax, federal tax, and state tax for independent contractors. All 50 states supported.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="calculator-wrapper">
+            <div class="form-section">
+                <div class="section-title">💰 1099 Income</div>
+                <div class="form-group">
+                    <label>Total 1099 Income (Annual)</label>
+                    <input type="number" id="income1099" placeholder="50000" value="50000" step="100">
+                    <div class="help-text">Enter total amount from all 1099-NEC, 1099-MISC, 1099-K forms</div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Business Expenses (Annual)</label>
+                        <input type="number" id="expenses" placeholder="5000" value="5000" step="100">
+                        <div class="help-text">Deductible business expenses</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Other Income (W-2, etc.)</label>
+                        <input type="number" id="otherIncome" placeholder="0" value="0" step="100">
+                        <div class="help-text">Additional W-2 or other income</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="section-title">📍 Tax Information</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>State</label>
+                        <select id="state">
+                            <option value="0">No State Income Tax (TX, FL, WA, NV, SD, WY, AK, TN, NH)</option>
+                            <option value="2.90">Alabama - 2.90%</option>
+                            <option value="0">Alaska - No Tax</option>
+                            <option value="2.50">Arizona - 2.50%</option>
+                            <option value="3.90">Arkansas - 3.90%</option>
+                            <option value="4.95">California - 4.95%</option>
+                            <option value="4.40">Colorado - 4.40%</option>
+                            <option value="4.50">Connecticut - 4.50%</option>
+                            <option value="2.20">Delaware - 2.20%</option>
+                            <option value="0">Florida - No Tax</option>
+                            <option value="5.39">Georgia - 5.39%</option>
+                            <option value="7.00">Hawaii - 7.00%</option>
+                            <option value="5.80">Idaho - 5.80%</option>
+                            <option value="4.95">Illinois - 4.95%</option>
+                            <option value="3.05">Indiana - 3.05%</option>
+                            <option value="5.70">Iowa - 5.70%</option>
+                            <option value="5.20">Kansas - 5.20%</option>
+                            <option value="4.50">Kentucky - 4.50%</option>
+                            <option value="4.25">Louisiana - 4.25%</option>
+                            <option value="7.15">Maine - 7.15%</option>
+                            <option value="4.75">Maryland - 4.75%</option>
+                            <option value="5.00">Massachusetts - 5.00%</option>
+                            <option value="4.25">Michigan - 4.25%</option>
+                            <option value="6.80">Minnesota - 6.80%</option>
+                            <option value="4.70">Mississippi - 4.70%</option>
+                            <option value="4.80">Missouri - 4.80%</option>
+                            <option value="6.10">Montana - 6.10%</option>
+                            <option value="5.84">Nebraska - 5.84%</option>
+                            <option value="0">Nevada - No Tax</option>
+                            <option value="0">New Hampshire - No Tax</option>
+                            <option value="5.53">New Jersey - 5.53%</option>
+                            <option value="4.90">New Mexico - 4.90%</option>
+                            <option value="5.50">New York - 5.50%</option>
+                            <option value="4.50">North Carolina - 4.50%</option>
+                            <option value="2.50">North Dakota - 2.50%</option>
+                            <option value="3.50">Ohio - 3.50%</option>
+                            <option value="4.75">Oklahoma - 4.75%</option>
+                            <option value="8.75">Oregon - 8.75%</option>
+                            <option value="3.07">Pennsylvania - 3.07%</option>
+                            <option value="3.75">Rhode Island - 3.75%</option>
+                            <option value="3.00">South Carolina - 3.00%</option>
+                            <option value="0">South Dakota - No Tax</option>
+                            <option value="0">Tennessee - No Tax</option>
+                            <option value="0">Texas - No Tax</option>
+                            <option value="4.65">Utah - 4.65%</option>
+                            <option value="6.60">Vermont - 6.60%</option>
+                            <option value="5.75">Virginia - 5.75%</option>
+                            <option value="0">Washington - No Tax</option>
+                            <option value="6.50">West Virginia - 6.50%</option>
+                            <option value="5.30">Wisconsin - 5.30%</option>
+                            <option value="0">Wyoming - No Tax</option>
+                            <option value="10.90">District of Columbia - 10.90%</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Filing Status</label>
+                        <select id="filing">
+                            <option value="single">Single</option>
+                            <option value="married">Married Filing Jointly</option>
+                            <option value="head">Head of Household</option>
+                            <option value="separate">Married Filing Separately</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <button class="calc-btn" onclick="calculate1099()">Calculate 1099 Taxes</button>
+            
+            <div class="results" id="results">
+                <h3>Your 1099 Tax Breakdown</h3>
+                <div class="result-row"><span class="result-label">Net Self-Employment Income:</span><span class="result-value" id="netIncome">$0.00</span></div>
+                <div class="result-row"><span class="result-label">Self-Employment Tax (15.3%):</span><span class="result-value" id="seTax">$0.00</span></div>
+                <div class="result-row"><span class="result-label">Federal Income Tax:</span><span class="result-value" id="fedTax">$0.00</span></div>
+                <div class="result-row"><span class="result-label">State Income Tax:</span><span class="result-value" id="stateTax">$0.00</span></div>
+                <div class="result-row"><span class="result-label">Total Tax Liability:</span><span class="result-value" id="totalTax">$0.00</span></div>
+                <div class="result-row final"><span class="result-label">Net After-Tax Income:</span><span class="result-value" id="netAfterTax">$0.00</span></div>
+                
+                <div class="quarterly-section">
+                    <h4>📅 Quarterly Estimated Tax Payments (Form 1040-ES)</h4>
+                    <div class="result-row"><span class="result-label">Q1 - April 15:</span><span class="result-value" id="q1">$0.00</span></div>
+                    <div class="result-row"><span class="result-label">Q2 - June 15:</span><span class="result-value" id="q2">$0.00</span></div>
+                    <div class="result-row"><span class="result-label">Q3 - September 15:</span><span class="result-value" id="q3">$0.00</span></div>
+                    <div class="result-row"><span class="result-label">Q4 - January 15:</span><span class="result-value" id="q4">$0.00</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <h2>How 1099 Taxes Work in 2026</h2>
+            <div class="info-box">
+                <p><strong>Self-Employment Tax:</strong> 15.3% on 92.35% of your net self-employment income. This covers Social Security (12.4%) and Medicare (2.9%). You pay both employer and employee portions.</p>
+                <p><strong>Income Tax:</strong> You also pay regular federal income tax on your net profit using 2026 brackets. Plus state income tax if your state has one.</p>
+            </div>
+            
+            <h3>2026 Self-Employment Tax Details</h3>
+            <p><strong>Social Security:</strong> 12.4% on first $168,600 of net earnings. No Social Security tax above this amount.</p>
+            <p><strong>Medicare:</strong> 2.9% on all net earnings. Additional 0.9% Medicare tax on earnings over $200,000 (single) or $250,000 (married filing jointly).</p>
+            <p><strong>QBI Deduction:</strong> You may qualify for up to 20% deduction on qualified business income under Section 199A. This calculator uses standard calculation without QBI.</p>
+            
+            <h3>Quarterly Estimated Taxes</h3>
+            <div class="warning-box">
+                <p><strong>Important:</strong> If you expect to owe $1,000 or more in taxes, you must pay quarterly estimated taxes to avoid IRS penalties. Payments are due: April 15, June 15, September 15, and January 15 of the following year.</p>
+            </div>
+
+            <div class="related-section">
+                <h3>Related Calculators</h3>
+                <div class="related-grid">
+                    <a href="paycheck-calculator.html" class="related-link">W-2 Paycheck Calculator</a>
+                    <a href="tax-bracket-calculator.html" class="related-link">Tax Bracket Calculator</a>
+                    <a href="take-home-pay-calculator.html" class="related-link">Take Home Pay Calculator</a>
+                    <a href="net-pay-calculator.html" class="related-link">Net Pay Calculator</a>
+                </div>
+            </div>
+
+            <div class="related-section">
+                <h3>Related Tax Guides</h3>
+                <div class="related-grid">
+                    <a href="w2-vs-1099-tax-comparison.html" class="related-link">W2 vs 1099 Tax Comparison</a>
+                    <a href="2026-tax-brackets-explained.html" class="related-link">2026 Tax Brackets Explained</a>
+                    <a href="take-home-pay-after-tax.html" class="related-link">Take Home Pay After Tax</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>PaycheckCore</h4>
+                <p>Free professional tax calculators for contractors and employees. All 50 states supported.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Popular Tools</h4>
+                <ul>
+                    <li><a href="paycheck-calculator.html">Paycheck Calculator</a></li>
+                    <li><a href="1099-tax-calculator.html">1099 Tax Calculator</a></li>
+                    <li><a href="hourly-to-salary-calculator.html">Hourly to Salary</a></li>
+                    <li><a href="salary-to-hourly-calculator.html">Salary to Hourly</a></li>
+                    <li><a href="after-tax-salary-calculator.html">After Tax Salary</a></li>
+                    <li><a href="overtime-pay-calculator.html">Overtime Calculator</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>More Calculators</h4>
+                <ul>
+                    <li><a href="biweekly-pay-calculator.html">Biweekly Pay Calculator</a></li>
+                    <li><a href="bonus-tax-calculator.html">Bonus Tax Calculator</a></li>
+                    <li><a href="uk-paycheck-calculator.html">UK Paycheck Calculator</a></li>
+                    <li><a href="canada-paycheck-calculator.html">Canada Paycheck Calculator</a></li>
+                    <li><a href="rent-affordability-calculator.html">Rent Affordability</a></li>
+                    <li><a href="net-pay-calculator.html">Net Pay Calculator</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="tax-bracket-calculator.html">Tax Bracket Calculator</a></li>
+                    <li><a href="take-home-pay-calculator.html">Take Home Pay Calculator</a></li>
+                    <li><a href="2026-tax-brackets-explained.html">2026 Tax Brackets Guide</a></li>
+                    <li><a href="w2-vs-1099-tax-comparison.html">W2 vs 1099 Guide</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 PaycheckCore. All 14 calculators + 7 guides. Zero broken links. Professional 1099 tax calculations.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 2026 Federal Tax Brackets
+        const FED_BRACKETS = {
+            single: [
+                { min: 0, max: 11600, rate: 0.10 },
+                { min: 11601, max: 47150, rate: 0.12 },
+                { min: 47151, max: 100525, rate: 0.22 },
+                { min: 100526, max: 191950, rate: 0.24 },
+                { min: 191951, max: 243725, rate: 0.32 },
+                { min: 243726, max: 609350, rate: 0.35 },
+                { min: 609351, max: Infinity, rate: 0.37 }
+            ],
+            married: [
+                { min: 0, max: 23200, rate: 0.10 },
+                { min: 23201, max: 94300, rate: 0.12 },
+                { min: 94301, max: 201050, rate: 0.22 },
+                { min: 201051, max: 383900, rate: 0.24 },
+                { min: 383901, max: 487450, rate: 0.32 },
+                { min: 487451, max: 731200, rate: 0.35 },
+                { min: 731201, max: Infinity, rate: 0.37 }
+            ],
+            head: [
+                { min: 0, max: 16550, rate: 0.10 },
+                { min: 16551, max: 63100, rate: 0.12 },
+                { min: 63101, max: 100500, rate: 0.22 },
+                { min: 100501, max: 191950, rate: 0.24 },
+                { min: 191951, max: 243700, rate: 0.32 },
+                { min: 243701, max: 609350, rate: 0.35 },
+                { min: 609351, max: Infinity, rate: 0.37 }
+            ],
+            separate: [
+                { min: 0, max: 11600, rate: 0.10 },
+                { min: 11601, max: 47150, rate: 0.12 },
+                { min: 47151, max: 100525, rate: 0.22 },
+                { min: 100526, max: 191950, rate: 0.24 },
+                { min: 191951, max: 243725, rate: 0.32 },
+                { min: 243726, max: 365600, rate: 0.35 },
+                { min: 365601, max: Infinity, rate: 0.37 }
+            ]
+        };
+
+        const STANDARD_DEDUCTION = {
+            single: 14600,
+            married: 29200,
+            head: 21900,
+            separate: 14600
+        };
+
+        const SS_WAGE_BASE = 168600;
+        const SS_RATE = 0.124;
+        const MEDICARE_RATE = 0.029;
+        const ADDITIONAL_MEDICARE_THRESHOLD_SINGLE = 200000;
+        const ADDITIONAL_MEDICARE_THRESHOLD_MARRIED = 250000;
+        const ADDITIONAL_MEDICARE_RATE = 0.009;
+
+        function calculateFederalTax(taxableIncome, filing) {
+            const brackets = FED_BRACKETS[filing];
+            let tax = 0;
+            let previousMax = 0;
+            
+            for (let i = 0; i < brackets.length; i++) {
+                const bracket = brackets[i];
+                if (taxableIncome > previousMax) {
+                    const taxableInBracket = Math.min(taxableIncome, bracket.max) - previousMax;
+                    tax += taxableInBracket * bracket.rate;
+                    previousMax = bracket.max;
+                } else {
+                    break;
+                }
+            }
+            return tax;
+        }
+
+        function calculate1099() {
+            const income1099 = parseFloat(document.getElementById('income1099').value) || 0;
+            const expenses = parseFloat(document.getElementById('expenses').value) || 0;
+            const otherIncome = parseFloat(document.getElementById('otherIncome').value) || 0;
+            const stateRate = parseFloat(document.getElementById('state').value) / 100;
+            const filing = document.getElementById('filing').value;
+            
+            // Net self-employment income
+            const netSEIncome = Math.max(0, income1099 - expenses);
+            
+            // Self-employment tax calculation
+            const seIncomeForTax = netSEIncome * 0.9235; // 92.35% of net earnings
+            const ssTax = Math.min(seIncomeForTax, SS_WAGE_BASE) * SS_RATE;
+            const medicareTax = seIncomeForTax * MEDICARE_RATE;
+            
+            // Additional Medicare tax
+            let additionalMedicare = 0;
+            const threshold = filing === 'married'? ADDITIONAL_MEDICARE_THRESHOLD_MARRIED : ADDITIONAL_MEDICARE_THRESHOLD_SINGLE;
+            if (netSEIncome > threshold) {
+                additionalMedicare = (netSEIncome - threshold) * ADDITIONAL_MEDICARE_RATE;
+            }
+            
+            const seTax = ssTax + medicareTax + additionalMedicare;
+            
+            // Federal income tax
+            const seDeduction = seTax * 0.5; // Deductible portion of SE tax
+            const totalIncome = netSEIncome + otherIncome;
+            const adjustedGrossIncome = totalIncome - seDeduction;
+            const taxableIncome = Math.max(0, adjustedGrossIncome - STANDARD_DEDUCTION[filing]);
+            const fedTax = calculateFederalTax(taxableIncome, filing);
+            
+            // State tax
+            const stateTax = taxableIncome * stateRate;
+            
+            // Totals
+            const totalTax = seTax + fedTax + stateTax;
+            const netAfterTax = totalIncome - totalTax;
+            const quarterlyPayment = totalTax / 4;
+            
+            // Display results
+            document.getElementById('netIncome').textContent = '$' + netSEIncome.toFixed(2);
+            document.getElementById('seTax').textContent = '$' + seTax.toFixed(2);
+            document.getElementById('fedTax').textContent = '$' + fedTax.toFixed(2);
+            document.getElementById('stateTax').textContent = '$' + stateTax.toFixed(2);
+            document.getElementById('totalTax').textContent = '$' + totalTax.toFixed(2);
+            document.getElementById('netAfterTax').textContent = '$' + netAfterTax.toFixed(2);
+            document.getElementById('q1').textContent = '$' + quarterlyPayment.toFixed(2);
+            document.getElementById('q2').textContent = '$' + quarterlyPayment.toFixed(2);
+            document.getElementById('q3').textContent = '$' + quarterlyPayment.toFixed(2);
+            document.getElementById('q4').textContent = '$' + quarterlyPayment.toFixed(2);
+            
+            document.getElementById('results').classList.add('show');
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    </script>
+</body>
+</html>

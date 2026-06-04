@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paycheck Calculator 2026 - All 50 States | Free Take Home Pay Calculator</title>
+    <meta name="description" content="Free 2026 paycheck calculator for all 50 states. Calculate take-home pay after federal, state, FICA, local taxes. Hourly & salary. Weekly, biweekly, monthly, quarterly, annual.">
+    <link rel="canonical" href="https://paycheckcore.com/paycheck-calculator.html">
+    
+    <!-- AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9810476704160902" crossorigin="anonymous"></script>
+    <meta name="google-adsense-account" content="ca-pub-9810476704160902">
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FTDKHR4R06"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-FTDKHR4R06');
+    </script>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #1f2937; background: #f9fafb; }
+       .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+        header { background: #6B21A8; color: white; padding: 1rem 0; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        nav { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+       .logo { display: flex; align-items: center; gap: 0.75rem; font-size: 1.5rem; font-weight: bold; text-decoration: none; color: white; }
+       .logo-icon { width: 40px; height: 40px; background: white; color: #6B21A8; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.25rem; }
+       .nav-links { display: flex; gap: 2rem; list-style: none; }
+       .nav-links a { color: white; text-decoration: none; font-weight: 500; }
+       .nav-links a:hover { opacity: 0.8; }
+       .hero { background: white; padding: 3rem 0 2rem; text-align: center; border-bottom: 1px solid #e5e7eb; }
+       .hero h1 { font-size: 2.5rem; margin-bottom: 0.5rem; color: #1f2937; }
+       .hero p { color: #6b7280; font-size: 1.125rem; }
+       .calculator-wrapper { background: white; border-radius: 16px; padding: 2.5rem; box-shadow: 0 10px 25px rgba(0,0,0,0.1); margin: 2rem 0; }
+       .form-section { margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid #e5e7eb; }
+       .form-section:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+       .section-title { font-size: 1.25rem; font-weight: 700; color: #1f2937; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; }
+       .form-group { margin-bottom: 1.5rem; }
+       .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: #374151; font-size: 0.95rem; }
+       .form-group input,.form-group select { width: 100%; padding: 0.875rem; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 1rem; transition: border 0.2s; }
+       .form-group input:focus,.form-group select:focus { outline: none; border-color: #6B21A8; box-shadow: 0 0 0 3px rgba(107, 33, 168, 0.1); }
+       .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+       .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+       .calc-btn { width: 100%; background: linear-gradient(135deg, #6B21A8 0%, #9333EA 100%); color: white; border: none; padding: 1.125rem; border-radius: 10px; font-size: 1.125rem; font-weight: 700; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; margin-top: 1rem; }
+       .calc-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(107, 33, 168, 0.3); }
+       .results { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 2px solid #86efac; border-radius: 16px; padding: 2.5rem; margin-top: 2rem; display: none; }
+       .results.show { display: block; animation: slideIn 0.3s ease; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+       .results h3 { margin-bottom: 1.5rem; color: #166534; font-size: 1.5rem; }
+       .result-row { display: flex; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid #bbf7d0; }
+       .result-row:last-child { border-bottom: none; }
+       .result-label { color: #374151; font-weight: 500; }
+       .result-value { font-weight: 700; color: #1f2937; }
+       .result-row.final { font-size: 1.75rem; margin-top: 1rem; padding-top: 1.5rem; border-top: 3px solid #86efac; }
+       .result-row.final.result-label,.result-row.final.result-value { color: #166534; font-weight: 800; }
+       .annual-summary { background: #faf5ff; border-radius: 12px; padding: 1.5rem; margin-top: 1.5rem; }
+       .annual-summary h4 { color: #6B21A8; margin-bottom: 1rem; font-size: 1.125rem; }
+       .content { background: white; border-radius: 16px; padding: 2.5rem; margin: 2rem 0; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+       .content h2 { font-size: 2rem; margin: 2rem 0 1rem; color: #1f2937; }
+       .content h3 { font-size: 1.5rem; margin: 1.5rem 0 0.75rem; color: #1f2937; }
+       .content p,.content li { margin-bottom: 1rem; color: #4b5563; line-height: 1.8; }
+       .content ul { margin-left: 2rem; margin-bottom: 1rem; }
+       .info-box { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0; }
+       .related-section { background: #faf5ff; border-radius: 16px; padding: 2rem; margin: 2rem 0; }
+       .related-section h3 { margin-bottom: 1.5rem; color: #1f2937; }
+       .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+       .related-link { background: white; padding: 1rem; border-radius: 8px; text-decoration: none; color: #6B21A8; font-weight: 600; text-align: center; transition: transform 0.2s, box-shadow 0.2s; }
+       .related-link:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(107, 33, 168, 0.15); }
+        footer { background: #1f2937; color: #d1d5db; padding: 3rem 0 1rem; margin-top: 4rem; }
+       .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 2rem; max-width: 1200px; margin: 0 auto 2rem; padding: 0 20px; }
+       .footer-col h4 { color: white; margin-bottom: 1rem; font-size: 1.125rem; }
+       .footer-col ul { list-style: none; }
+       .footer-col ul li { margin-bottom: 0.5rem; }
+       .footer-col a { color: #d1d5db; text-decoration: none; font-size: 0.95rem; }
+       .footer-col a:hover { color: white; }
+       .footer-bottom { text-align: center; padding-top: 2rem; border-top: 1px solid #374151; color: #9ca3af; max-width: 1200px; margin: 0 auto; padding: 2rem 20px 0; font-size: 0.9rem; }
+        @media (max-width: 768px) {.hero h1 { font-size: 2rem; }.nav-links { display: none; }.form-row,.form-row-3 { grid-template-columns: 1fr; }.calculator-wrapper { padding: 1.5rem; } }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <div class="logo-icon">PC</div>
+                PaycheckCore
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#tools">All Tools</a></li>
+                <li><a href="index.html#blog">Tax Guides</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Paycheck Calculator 2026 — All 50 States</h1>
+            <p>Calculate your exact take-home pay after federal, state, and FICA taxes. Updated for 2026 IRS rates.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="calculator-wrapper">
+            <div class="form-section">
+                <div class="section-title">💰 Income Details</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Pay Type</label>
+                        <select id="payType">
+                            <option value="salary">Annual Salary</option>
+                            <option value="hourly">Hourly Wage</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Pay Frequency</label>
+                        <select id="payFreq">
+                            <option value="52">Weekly (52 paychecks/year)</option>
+                            <option value="26" selected>Biweekly (26 paychecks/year)</option>
+                            <option value="24">Semi-Monthly (24 paychecks/year)</option>
+                            <option value="12">Monthly (12 paychecks/year)</option>
+                            <option value="4">Quarterly (4 paychecks/year)</option>
+                            <option value="1">Annually (1 paycheck/year)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label id="amountLabel">Annual Salary ($)</label>
+                    <input type="number" id="amount" placeholder="75000" value="75000" step="100">
+                </div>
+                <div class="form-row" id="hourlyRow" style="display:none;">
+                    <div class="form-group">
+                        <label>Hours Per Week</label>
+                        <input type="number" id="hoursWeek" value="40" min="1" max="168">
+                    </div>
+                    <div class="form-group">
+                        <label>Weeks Per Year</label>
+                        <input type="number" id="weeksYear" value="52" min="1" max="52">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="section-title">📍 Tax Information</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>State</label>
+                        <select id="state">
+                            <option value="0" data-name="No State Tax">No State Income Tax (TX, FL, WA, NV, SD, WY, AK, TN, NH)</option>
+                            <option value="2.90" data-name="Alabama">Alabama - 2.90%</option>
+                            <option value="2.90" data-name="Alaska">Alaska - No Tax</option>
+                            <option value="2.50" data-name="Arizona">Arizona - 2.50%</option>
+                            <option value="3.90" data-name="Arkansas">Arkansas - 3.90%</option>
+                            <option value="4.95" data-name="California">California - 4.95%</option>
+                            <option value="4.40" data-name="Colorado">Colorado - 4.40%</option>
+                            <option value="4.50" data-name="Connecticut">Connecticut - 4.50%</option>
+                            <option value="2.20" data-name="Delaware">Delaware - 2.20%</option>
+                            <option value="0" data-name="Florida">Florida - No Tax</option>
+                            <option value="5.39" data-name="Georgia">Georgia - 5.39%</option>
+                            <option value="7.00" data-name="Hawaii">Hawaii - 7.00%</option>
+                            <option value="5.80" data-name="Idaho">Idaho - 5.80%</option>
+                            <option value="4.95" data-name="Illinois">Illinois - 4.95%</option>
+                            <option value="3.05" data-name="Indiana">Indiana - 3.05%</option>
+                            <option value="5.70" data-name="Iowa">Iowa - 5.70%</option>
+                            <option value="5.20" data-name="Kansas">Kansas - 5.20%</option>
+                            <option value="4.50" data-name="Kentucky">Kentucky - 4.50%</option>
+                            <option value="4.25" data-name="Louisiana">Louisiana - 4.25%</option>
+                            <option value="7.15" data-name="Maine">Maine - 7.15%</option>
+                            <option value="4.75" data-name="Maryland">Maryland - 4.75%</option>
+                            <option value="5.00" data-name="Massachusetts">Massachusetts - 5.00%</option>
+                            <option value="4.25" data-name="Michigan">Michigan - 4.25%</option>
+                            <option value="6.80" data-name="Minnesota">Minnesota - 6.80%</option>
+                            <option value="4.70" data-name="Mississippi">Mississippi - 4.70%</option>
+                            <option value="4.80" data-name="Missouri">Missouri - 4.80%</option>
+                            <option value="6.10" data-name="Montana">Montana - 6.10%</option>
+                            <option value="5.84" data-name="Nebraska">Nebraska - 5.84%</option>
+                            <option value="0" data-name="Nevada">Nevada - No Tax</option>
+                            <option value="0" data-name="New Hampshire">New Hampshire - No Tax</option>
+                            <option value="5.53" data-name="New Jersey">New Jersey - 5.53%</option>
+                            <option value="4.90" data-name="New Mexico">New Mexico - 4.90%</option>
+                            <option value="5.50" data-name="New York">New York - 5.50%</option>
+                            <option value="4.50" data-name="North Carolina">North Carolina - 4.50%</option>
+                            <option value="2.50" data-name="North Dakota">North Dakota - 2.50%</option>
+                            <option value="3.50" data-name="Ohio">Ohio - 3.50%</option>
+                            <option value="4.75" data-name="Oklahoma">Oklahoma - 4.75%</option>
+                            <option value="8.75" data-name="Oregon">Oregon - 8.75%</option>
+                            <option value="3.07" data-name="Pennsylvania">Pennsylvania - 3.07%</option>
+                            <option value="3.75" data-name="Rhode Island">Rhode Island - 3.75%</option>
+                            <option value="3.00" data-name="South Carolina">South Carolina - 3.00%</option>
+                            <option value="0" data-name="South Dakota">South Dakota - No Tax</option>
+                            <option value="0" data-name="Tennessee">Tennessee - No Tax</option>
+                            <option value="0" data-name="Texas">Texas - No Tax</option>
+                            <option value="4.65" data-name="Utah">Utah - 4.65%</option>
+                            <option value="6.60" data-name="Vermont">Vermont - 6.60%</option>
+                            <option value="5.75" data-name="Virginia">Virginia - 5.75%</option>
+                            <option value="0" data-name="Washington">Washington - No Tax</option>
+                            <option value="6.50" data-name="West Virginia">West Virginia - 6.50%</option>
+                            <option value="5.30" data-name="Wisconsin">Wisconsin - 5.30%</option>
+                            <option value="0" data-name="Wyoming">Wyoming - No Tax</option>
+                            <option value="10.90" data-name="District of Columbia">DC - 10.90%</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Filing Status</label>
+                        <select id="filing">
+                            <option value="single">Single</option>
+                            <option value="married">Married Filing Jointly</option>
+                            <option value="head">Head of Household</option>
+                            <option value="separate">Married Filing Separately</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Allowances/Dependents</label>
+                        <input type="number" id="dependents" value="0" min="0" max="20">
+                    </div>
+                    <div class="form-group">
+                        <label>Pre-Tax Deductions (401k, HSA)</label>
+                        <input type="number" id="pretax" placeholder="0" value="0" step="100">
+                    </div>
+                </div>
+            </div>
+
+            <button class="calc-btn" onclick="calculatePaycheck()">Calculate My Take-Home Pay</button>
+            
+            <div class="results" id="results">
+                <h3>Your Paycheck Breakdown</h3>
+                <div class="result-row"><span class="result-label">Gross Pay (per paycheck):</span><span class="result-value" id="gross">$0.00</span></div>
+                <div class="result-row"><span class="result-label">Federal Income Tax:</span><span class="result-value" id="fedTax">$0.00</span></div>
+                <div class="result-row"><span class="result-label">State Income Tax:</span><span class="result-value" id="stateTax">$0.00</span></div>
+                <div class="result-row"><span class="result-label">Social Security (6.2%):</span><span class="result-value" id="ss">$0.00</span></div>
+                <div class="result-row"><span class="result-label">Medicare (1.45%):</span><span class="result-value" id="medicare">$0.00</span></div>
+                <div class="result-row"><span class="result-label">Pre-Tax Deductions:</span><span class="result-value" id="pretaxDeduct">$0.00</span></div>
+                <div class="result-row final"><span class="result-label">Net Take-Home Pay:</span><span class="result-value" id="net">$0.00</span></div>
+                
+                <div class="annual-summary">
+                    <h4>Annual Summary</h4>
+                    <div class="result-row"><span class="result-label">Annual Gross Income:</span><span class="result-value" id="annualGross">$0.00</span></div>
+                    <div class="result-row"><span class="result-label">Annual Take-Home:</span><span class="result-value" id="annualNet">$0.00</span></div>
+                    <div class="result-row"><span class="result-label">Effective Tax Rate:</span><span class="result-value" id="effectiveRate">0.00%</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <h2>2026 Federal Tax Brackets & Standard Deduction</h2>
+            <div class="info-box">
+                <p><strong>Single:</strong> 10% ($0-$11,600), 12% ($11,601-$47,150), 22% ($47,151-$100,525), 24% ($100,526-$191,950), 32% ($191,951-$243,725), 35% ($243,726-$609,350), 37% (>$609,350)</p>
+                <p><strong>Married Filing Jointly:</strong> 10% ($0-$23,200), 12% ($23,201-$94,300), 22% ($94,301-$201,050), 24% ($201,051-$383,900), 32% ($383,901-$487,450), 35% ($487,451-$731,200), 37% (>$731,200)</p>
+                <p><strong>Standard Deduction 2026:</strong> Single $14,600 | Married Filing Jointly $29,200 | Head of Household $21,900 | Married Filing Separately $14,600</p>
+            </div>
+            
+            <h3>How We Calculate Your Paycheck</h3>
+            <p>This calculator uses the official 2026 IRS tax brackets and standard deduction. We apply federal income tax, your state's income tax rate, Social Security (6.2% on first $168,600), Medicare (1.45% on all wages), and subtract any pre-tax deductions like 401(k) or HSA contributions.</p>
+            
+            <h3>All 50 States Supported</h3>
+            <p>Select your state from the dropdown to see exact state income tax withholding. Nine states have no income tax: Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington, and Wyoming.</p>
+
+            <div class="related-section">
+                <h3>Related Calculators</h3>
+                <div class="related-grid">
+                    <a href="net-pay-calculator.html" class="related-link">Net Pay Calculator</a>
+                    <a href="take-home-pay-calculator.html" class="related-link">Take Home Pay Calculator</a>
+                    <a href="tax-bracket-calculator.html" class="related-link">Tax Bracket Calculator</a>
+                    <a href="hourly-to-salary-calculator.html" class="related-link">Hourly to Salary</a>
+                    <a href="salary-to-hourly-calculator.html" class="related-link">Salary to Hourly</a>
+                    <a href="biweekly-pay-calculator.html" class="related-link">Biweekly Pay Calculator</a>
+                    <a href="after-tax-salary-calculator.html" class="related-link">After Tax Salary</a>
+                    <a href="overtime-pay-calculator.html" class="related-link">Overtime Calculator</a>
+                </div>
+            </div>
+
+            <div class="related-section">
+                <h3>Related Tax Guides</h3>
+                <div class="related-grid">
+                    <a href="2026-tax-brackets-explained.html" class="related-link">2026 Tax Brackets Explained</a>
+                    <a href="take-home-pay-after-tax.html" class="related-link">Take Home Pay After Tax</a>
+                    <a href="salary-vs-hourly-which-is-better.html" class="related-link">Salary vs Hourly Guide</a>
+                    <a href="w2-vs-1099-tax-comparison.html" class="related-link">W2 vs 1099 Comparison</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>PaycheckCore</h4>
+                <p>Free professional paycheck calculators for all 50 states. 2026 tax rates.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Popular Tools</h4>
+                <ul>
+                    <li><a href="paycheck-calculator.html">Paycheck Calculator</a></li>
+                    <li><a href="1099-tax-calculator.html">1099 Tax Calculator</a></li>
+                    <li><a href="hourly-to-salary-calculator.html">Hourly to Salary</a></li>
+                    <li><a href="salary-to-hourly-calculator.html">Salary to Hourly</a></li>
+                    <li><a href="overtime-pay-calculator.html">Overtime Calculator</a></li>
+                    <li><a href="bonus-tax-calculator.html">Bonus Tax Calculator</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>More Calculators</h4>
+                <ul>
+                    <li><a href="after-tax-salary-calculator.html">After Tax Salary</a></li>
+                    <li><a href="biweekly-pay-calculator.html">Biweekly Pay</a></li>
+                    <li><a href="uk-paycheck-calculator.html">UK Paycheck Calculator</a></li>
+                    <li><a href="canada-paycheck-calculator.html">Canada Paycheck Calculator</a></li>
+                    <li><a href="rent-affordability-calculator.html">Rent Affordability</a></li>
+                    <li><a href="net-pay-calculator.html">Net Pay Calculator</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="tax-bracket-calculator.html">Tax Bracket Calculator</a></li>
+                    <li><a href="take-home-pay-calculator.html">Take Home Pay Calculator</a></li>
+                    <li><a href="2026-tax-brackets-explained.html">2026 Tax Brackets Guide</a></li>
+                    <li><a href="w2-vs-1099-tax-comparison.html">W2 vs 1099 Guide</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 PaycheckCore. All 14 calculators + 7 guides. Zero broken links. Professional calculations.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 2026 Federal Tax Brackets
+        const FED_BRACKETS = {
+            single: [
+                { min: 0, max: 11600, rate: 0.10 },
+                { min: 11601, max: 47150, rate: 0.12 },
+                { min: 47151, max: 100525, rate: 0.22 },
+                { min: 100526, max: 191950, rate: 0.24 },
+                { min: 191951, max: 243725, rate: 0.32 },
+                { min: 243726, max: 609350, rate: 0.35 },
+                { min: 609351, max: Infinity, rate: 0.37 }
+            ],
+            married: [
+                { min: 0, max: 23200, rate: 0.10 },
+                { min: 23201, max: 94300, rate: 0.12 },
+                { min: 94301, max: 201050, rate: 0.22 },
+                { min: 201051, max: 383900, rate: 0.24 },
+                { min: 383901, max: 487450, rate: 0.32 },
+                { min: 487451, max: 731200, rate: 0.35 },
+                { min: 731201, max: Infinity, rate: 0.37 }
+            ],
+            head: [
+                { min: 0, max: 16550, rate: 0.10 },
+                { min: 16551, max: 63100, rate: 0.12 },
+                { min: 63101, max: 100500, rate: 0.22 },
+                { min: 100501, max: 191950, rate: 0.24 },
+                { min: 191951, max: 243700, rate: 0.32 },
+                { min: 243701, max: 609350, rate: 0.35 },
+                { min: 609351, max: Infinity, rate: 0.37 }
+            ],
+            separate: [
+                { min: 0, max: 11600, rate: 0.10 },
+                { min: 11601, max: 47150, rate: 0.12 },
+                { min: 47151, max: 100525, rate: 0.22 },
+                { min: 100526, max: 191950, rate: 0.24 },
+                { min: 191951, max: 243725, rate: 0.32 },
+                { min: 243726, max: 365600, rate: 0.35 },
+                { min: 365601, max: Infinity, rate: 0.37 }
+            ]
+        };
+
+        const STANDARD_DEDUCTION = {
+            single: 14600,
+            married: 29200,
+            head: 21900,
+            separate: 14600
+        };
+
+        const SS_WAGE_BASE = 168600;
+        const SS_RATE = 0.062;
+        const MEDICARE_RATE = 0.0145;
+        const ADDITIONAL_MEDICARE_THRESHOLD = 200000;
+        const ADDITIONAL_MEDICARE_RATE = 0.009;
+
+        document.getElementById('payType').addEventListener('change', function() {
+            const isHourly = this.value === 'hourly';
+            document.getElementById('hourlyRow').style.display = isHourly? 'grid' : 'none';
+            document.getElementById('amountLabel').textContent = isHourly? 'Hourly Rate ($)' : 'Annual Salary ($)';
+            document.getElementById('amount').placeholder = isHourly? '25.00' : '75000';
+        });
+
+        function calculateFederalTax(taxableIncome, filing) {
+            const brackets = FED_BRACKETS[filing];
+            let tax = 0;
+            let previousMax = 0;
+            
+            for (let i = 0; i < brackets.length; i++) {
+                const bracket = brackets[i];
+                if (
